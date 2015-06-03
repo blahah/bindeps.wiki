@@ -2,12 +2,12 @@ The bindeps YAML format requires a dictionary with program names as keys.
 
 Each key has a dictionary as its value, with the keys:
 
-- binaries: an array of binary names that must be installed
-- version: a dictionary with keys:
-    - number: the version number required as a string
-    - command: a command that will return the version, and will be matched by an exact or regular expression search using the `number`
-- url: a dictionary with architecture (at least one of `32bit` and `64bit`) as keys, each of which contains the OS (at least one of `linux`, `macosx`, `unix` or `windows`) as keys, with the value being the URL of the archive to download for that architecture and platform.
-
+- `binaries`: an array of binary names that must be installed
+- `version`: a dictionary with keys:
+    - `number`: the version number required as a string
+    - `command`: a command that will return the version, and will be matched by an exact or regular expression search using the `number`
+- `url`: a dictionary with architecture (at least one of `32bit` and `64bit`) as keys, each of which contains the OS (at least one of `linux`, `macosx`, `unix` or `windows`) as keys, with the value being the URL of the archive to download for that architecture and platform.
+- `unpack`: `true` or `false` - whether Bindeps should treat the download as an archive and try to unpack it
 See the example below:
 
 ```yaml
